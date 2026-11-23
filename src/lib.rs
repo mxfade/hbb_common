@@ -255,7 +255,9 @@ where
 }
 
 pub fn is_valid_custom_id(id: &str) -> bool {
-    regex::Regex::new(r"^[a-zA-Z][\w-]{5,15}$")
+    // Private hbbs accepts any 6-16 character ID using letters, digits, '_' or '-'.
+    // Unlike the public server, do not require the first character to be a letter.
+    regex::Regex::new(r"^[a-zA-Z0-9_-]{6,16}$")
         .unwrap()
         .is_match(id)
 }
